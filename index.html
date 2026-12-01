@@ -144,6 +144,17 @@ footer{border-top:1px solid var(--rule);color:var(--mute);font-size:14px}
   </div></div>
 </section>
 
+<section class="view" id="small-business">
+  <div class="band"><div class="wrap">
+    <h2 class="ptitle">For small businesses</h2>
+    <p class="lead">Northern Kentucky and Cincinnati business owners: how many calls did you miss this week? How much revenue did you leave on the table? I build AI tools that handle the busywork for you.</p>
+    <div class="cards"><article class="card"><h3 style="font-size:20px">AI receptionist</h3><p style="margin:0">Answers, takes messages and books appointments 24/7.</p></article><article class="card"><h3 style="font-size:20px">Automatic text-backs</h3><p style="margin:0">Missed calls get a text right away, so they don't turn into lost jobs.</p></article><article class="card"><h3 style="font-size:20px">Simple CRM</h3><p style="margin:0">Track your jobs, estimates, follow-ups and reviews in one place.</p></article><article class="card"><h3 style="font-size:20px">Clean, modern website</h3><p style="margin:0">A fast site that looks professional and is easy to use on a phone.</p></article><article class="card"><h3 style="font-size:20px">Local digital marketing</h3><p style="margin:0">Marketing targeted to your local market.</p></article><article class="card"><h3 style="font-size:20px">Office task automation</h3><p style="margin:0">The repetitive busywork, handled automatically.</p></article><article class="card"><h3 style="font-size:20px">Billing and reconciliation</h3><p style="margin:0">Automated billing, plus receipt and invoice reconciliation.</p></article><article class="card"><h3 style="font-size:20px">Scheduled follow-up calls</h3><p style="margin:0">Reminders and check-ins for recurring work.</p></article><article class="card"><h3 style="font-size:20px">Customer referral system</h3><p style="margin:0">Make it easy for happy customers to send you new ones.</p></article><article class="card"><h3 style="font-size:20px">Triggered Google reviews</h3><p style="margin:0">Ask for a review at the right moment, automatically.</p></article><article class="card"><h3 style="font-size:20px">Connections to your existing systems</h3><p style="margin:0">I interface with the tools you already use through their APIs.</p></article></div>
+    <p class="lead" style="margin:32px 0 20px">I spent 15 years building and supporting banking software, so I build things that work and keep your data safe.</p>
+    <p style="margin:0 0 28px"><a class="btn" href="#products">See my work</a></p>
+    <p style="margin:0"><a class="btn pri" href="mailto:Bobbyrayangel@gmail.com?subject=Small%20business%20inquiry">Email me</a></p>
+  </div></div>
+</section>
+
 <section class="view" id="contact">
   <div class="band"><div class="wrap contact">
     <div>
@@ -162,7 +173,7 @@ footer{border-top:1px solid var(--rule);color:var(--mute);font-size:14px}
 
 <script>
 {
-const views=['home','experience','products','contact'];
+const views=['home','experience','products','small-business','contact'];
 const show=()=>{const h=location.hash.slice(1);const v=views.includes(h)?h:'home';
  for(const k of views)document.getElementById(k).classList.toggle('on',k===v);
  for(const a of document.querySelectorAll('.links a'))a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+v),a.getAttribute('href')==='#'+v&&a.setAttribute('aria-current','page');
