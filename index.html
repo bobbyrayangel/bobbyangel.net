@@ -6,29 +6,27 @@
 <title>Bobby Angel</title>
 <script>document.documentElement.classList.add('js')</script>
 <meta name="description" content="Bobby Angel: banking-tech veteran building AI tools for financial operations. Experience, products and contact.">
+<meta name="theme-color" content="#060c11">
 <link rel="icon" href="headshot.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE: calm, credible, plain-spoken; a banking-tech veteran's portfolio for hiring managers
-   IDEA: a well-set statement of record, like a bank's annual report: ledger rules, figures, tidy columns
-   PICTURE: Bobby's headshot, large, framed on a deep teal field in the first screen
-   COLOUR and TYPE: white, ink #14161a, deep teal #0b5d63, rule grey; Libre Caslon for titles, Inter for text
-   LAYOUT: sticky top nav to four views; hero splits name/intro and photo; ruled entries below */
-:root{color-scheme:light dark;
---bg:light-dark(#ffffff,#0d1416);--ink:light-dark(#14161a,#e8ecec);--mute:light-dark(#5a6168,#9aa6a8);
---teal:light-dark(#0b5d63,#3fa7ae);--field:light-dark(#0b5d63,#0f3a3e);--onfield:#f2f7f7;
---rule:light-dark(#dfe3e5,#24302f);--soft:light-dark(#f3f6f6,#131d1f)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+   IDEA: a technical console: dark field, fine grid, cyan accent, monospaced labels
+   PICTURE: Bobby's headshot, framed with a cyan edge glow in the first screen
+   COLOUR and TYPE: near-black #060c11, text #e6eef2, accent cyan #4de1d2; Inter for text and titles, system mono for labels and figures
+   LAYOUT: sticky glass top nav to the views; hero splits name/intro and photo; ruled entries below */
+:root{color-scheme:dark;
+--bg:#060c11;--ink:#e6eef2;--mute:#8da3b0;--teal:#4de1d2;--field:#0c1822;--onfield:#e6eef2;--rule:#1d2e3c;--soft:#0c1822}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Libre Caslon Text",Georgia,serif;font-weight:400;line-height:1.1;text-wrap:balance;margin:0}
+h1,h2,h3{font-family:Inter,system-ui,sans-serif;font-weight:400;line-height:1.1;text-wrap:balance;margin:0}
 a{color:var(--teal)}
 .wrap{max-width:1160px;margin:0 auto}
 .band{padding:clamp(28px,5vw,72px) max(5vw,16px)}
 nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--rule)}
 nav .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 20px;padding:12px max(5vw,16px)}
-.brand{font-family:"Libre Caslon Text",serif;font-size:21px;color:var(--ink);text-decoration:none}
+.brand{font-family:Inter,system-ui,sans-serif;font-size:21px;color:var(--ink);text-decoration:none}
 .links{display:flex;flex-wrap:wrap;gap:4px}
 .links a{color:var(--ink);text-decoration:none;padding:10px 12px;border-radius:6px;font-weight:500;font-size:15px;min-height:44px;display:inline-flex;align-items:center}
 .links a[aria-current=page]{background:var(--soft);color:var(--teal)}
@@ -41,7 +39,7 @@ html{scroll-padding-top:72px;scroll-behavior:smooth}
 /* hero */
 .hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center}
 .hero h1{font-size:clamp(40px,6vw,64px)}
-.sub{font-size:clamp(19px,2vw,22px);color:var(--teal);margin:18px 0 22px;font-family:"Libre Caslon Text",serif;font-style:italic;line-height:1.35}
+.sub{font-size:clamp(19px,2vw,22px);color:var(--teal);margin:18px 0 22px;font-family:Inter,system-ui,sans-serif;font-style:italic;line-height:1.35}
 .hero p{max-width:62ch;margin:0 0 14px}
 .loc{color:var(--mute);font-size:15px}
 .frame{background:var(--field);padding:clamp(14px,2vw,22px);border-radius:4px;position:relative}
@@ -50,11 +48,10 @@ html{scroll-padding-top:72px;scroll-behavior:smooth}
 .btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
 .btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:6px;font-weight:600;text-decoration:none;border:1px solid var(--teal);color:var(--teal)}
 .btn.pri{background:var(--teal);color:#fff}
-:root:not([data-theme=light]) .btn.pri{color:light-dark(#fff,#0d1416)}
 /* figures strip */
 .figs{background:var(--soft);border-block:1px solid var(--rule)}
 .figs .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
-.fig b{display:block;font-family:"Libre Caslon Text",serif;font-size:clamp(30px,4vw,44px);font-weight:400;color:var(--teal);line-height:1.1}
+.fig b{display:block;font-family:Inter,system-ui,sans-serif;font-size:clamp(30px,4vw,44px);font-weight:400;color:var(--teal);line-height:1.1}
 .fig span{color:var(--mute);font-size:15px}
 /* experience */
 .ptitle{font-size:clamp(34px,4.5vw,48px);margin-bottom:8px}
@@ -89,6 +86,83 @@ footer{border-top:1px solid var(--rule);color:var(--mute);font-size:14px}
 @media(max-width:760px){.hero,.contact{grid-template-columns:minmax(0,1fr)}.frame{order:-1;max-width:420px}
 .job{grid-template-columns:minmax(0,1fr)}.figs .wrap{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){table{font-size:14px}td:first-child{width:auto}tr{display:grid}td,th{padding:6px 0;border:0}tr{border-top:1px solid var(--rule);padding:10px 0}thead{display:none}}
+/* small business: dark technical theme, scoped to this page */
+#small-business{color-scheme:dark;--c:#4de1d2;--b:#5aa9ff;--t:#e6eef2;--m:#8da3b0;--l:#1d2e3c;--p:#0c1822;;color:var(--t)}
+#small-business h2,#small-business h3{font-family:Inter,system-ui,sans-serif;font-weight:600;letter-spacing:-.02em;color:var(--t)}
+#small-business .ptitle{max-width:18ch}
+#small-business .lead{color:var(--m)}
+#small-business .eyebrow{font:500 12px/1.4 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.14em;color:var(--c);margin:0 0 14px;display:block}
+.svcs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.svc{position:relative;border:1px solid var(--l);background:linear-gradient(180deg,rgba(18,34,46,.9),rgba(10,20,29,.9));border-radius:8px;padding:20px;display:flex;flex-direction:column;gap:8px;transition:border-color .2s,box-shadow .2s,transform .2s}
+.svc .idx{font:500 12px ui-monospace,Menlo,Consolas,monospace;color:var(--c)}
+.svc h3{font-size:19px;line-height:1.25}
+.svc p{margin:0;color:var(--m);font-size:15px}
+.svc .cta{display:none;margin-top:auto;padding-top:10px;font:500 13px ui-monospace,Menlo,Consolas,monospace;color:var(--c)}
+.js .svc{cursor:pointer}.js .svc .cta{display:block}
+.js .svc:hover,.svc:focus-visible{border-color:var(--c);box-shadow:0 0 0 1px var(--c),0 8px 30px rgba(77,225,210,.12);transform:translateY(-2px);outline:none}
+.js .svc:hover .cta i{margin-left:4px}.cta i{font-style:normal;transition:margin .2s}
+.js .svc .ex{display:none}
+.svc .ex{border-top:1px dashed var(--l);margin-top:10px;padding-top:12px;font-size:14px}
+.trust{margin:36px 0 22px;border-left:2px solid var(--c);padding:4px 0 4px 18px;max-width:64ch}
+.trust p{margin:0;font-size:clamp(17px,2vw,20px)}.trust .eyebrow{margin-bottom:6px}
+#small-business .btn{border-color:var(--c);color:var(--c);background:transparent}
+#small-business .btn.pri{background:var(--c);color:#04141a}
+#small-business .btn:hover{box-shadow:0 0 18px rgba(77,225,210,.35)}
+#small-business .btn:focus-visible{outline:2px solid var(--b);outline-offset:3px}
+/* popup + example parts */
+#exdlg{border:1px solid var(--c);background:#0a1620;color:var(--t);border-radius:10px;padding:22px;width:min(640px,calc(100vw - 24px));max-height:calc(100dvh - 32px);overflow:auto;box-shadow:0 0 0 1px rgba(77,225,210,.2),0 24px 80px rgba(0,0,0,.6)}
+#exdlg::backdrop{background:rgba(3,8,12,.72);backdrop-filter:blur(3px)}
+#exdlg h3{font-size:24px;margin:2px 0 14px}
+#exdlg .dhead{display:flex;justify-content:space-between;align-items:center}
+#exdlg .x{background:none;border:1px solid var(--l);color:var(--t);border-radius:6px;width:44px;height:44px;font-size:22px;cursor:pointer}
+#exdlg .x:hover,#exdlg .x:focus-visible{border-color:var(--c);color:var(--c);outline:none}
+.dfoot{margin:16px 0 0;font:12px/1.5 ui-monospace,Menlo,Consolas,monospace;color:var(--m);border-top:1px solid var(--l);padding-top:12px}
+#small-business .cap{color:var(--m);margin:0 0 10px;font-size:14px}
+#small-business .ex ul,#exdlg ul{margin:0 0 10px;padding-left:20px}#small-business .ex li,#exdlg li{margin:0 0 6px}
+.msg{display:grid;gap:2px;margin:0 0 8px;padding:10px 12px;border-radius:8px;border:1px solid var(--l);max-width:92%;font-size:15px}
+.msg b{font:500 11px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--m)}
+.msg.in{background:#101f2b}.msg.out{background:rgba(77,225,210,.09);border-color:rgba(77,225,210,.35);margin-left:auto}
+.msg.out b{color:var(--c)}
+.flow{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:6px;counter-reset:f}
+.flow li{counter-increment:f;display:flex;gap:10px;align-items:baseline;padding:8px 12px;border:1px solid var(--l);border-radius:6px;background:#0d1b26;font-size:15px}
+.flow li::before{content:counter(f);font:500 12px ui-monospace,Menlo,Consolas,monospace;color:var(--c)}
+#small-business table{margin:0 0 12px;font-size:14px;border:1px solid var(--l);border-radius:6px;overflow:hidden}
+#small-business th,#small-business td{border-top:1px solid var(--l);padding:9px 10px;color:var(--t);width:auto}
+#small-business th{font:500 11px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--m);background:#0d1b26;border-top:0}
+#small-business td:first-child{font-weight:500}
+@media(max-width:900px){.svcs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.svcs{grid-template-columns:minmax(0,1fr)}
+ #small-business table{font-size:13px;display:block;overflow-x:auto}
+ #small-business tr{display:table-row;border:0;padding:0}#small-business td,#small-business th{display:table-cell;padding:8px}#small-business thead{display:table-header-group}}
+@media(prefers-reduced-motion:reduce){.svc,.cta i{transition:none}.js .svc:hover{transform:none}}
+/* technical theme (applies site-wide) */
+::selection{background:rgba(77,225,210,.3)}
+body{background-color:#060c11;background-image:linear-gradient(rgba(77,225,210,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(77,225,210,.04) 1px,transparent 1px);background-size:44px 44px;background-attachment:fixed}
+h1,h2,h3{font-weight:600;letter-spacing:-.025em}
+nav,.site-nav{background:rgba(6,12,17,.8);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.brand{font:600 18px/1 Inter,system-ui,sans-serif;letter-spacing:-.01em;display:inline-flex;align-items:center;gap:10px}
+.brand::before{content:"";width:10px;height:10px;border-radius:2px;background:var(--teal);box-shadow:0 0 12px var(--teal)}
+.links a,.site-nav .back{font-size:14px}
+.links a[aria-current=page]{background:rgba(77,225,210,.1);color:var(--teal)}
+.view>.band{background:radial-gradient(900px 380px at 85% -80px,rgba(90,169,255,.14),transparent 70%)}
+.sub{font-style:normal;font-weight:500;font-size:clamp(17px,1.8vw,20px)}
+.loc,.when,.fig b,.figs span,footer,.tag,.frame figcaption{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.loc,.when,.frame figcaption,footer{font-size:13px;letter-spacing:.02em}
+.figs{background:rgba(12,24,34,.65)}
+.fig b{font-weight:500;letter-spacing:-.04em}
+.frame{border:1px solid rgba(77,225,210,.4);box-shadow:0 0 44px rgba(77,225,210,.13);border-radius:8px}
+.frame img{border-radius:4px}
+.job h3{font-size:22px}
+.job.now{border-top-color:rgba(77,225,210,.4)}
+th{font:500 11px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.1em;text-transform:uppercase}
+.card{background:linear-gradient(180deg,rgba(18,34,46,.9),rgba(10,20,29,.9));border-radius:8px;transition:border-color .2s,box-shadow .2s}
+.card:hover{border-color:var(--teal);box-shadow:0 0 0 1px var(--teal),0 8px 30px rgba(77,225,210,.12)}
+.tag{font-size:11px;letter-spacing:.1em;text-transform:uppercase;border:1px solid rgba(77,225,210,.35);background:rgba(77,225,210,.08)}
+.btn{font-size:15px;transition:box-shadow .2s,background .2s}
+.btn:hover{box-shadow:0 0 18px rgba(77,225,210,.35)}
+.btn.pri{background:var(--teal);color:#04141a}
+.reach a{font-weight:500}
+@media(prefers-reduced-motion:reduce){.card,.btn{transition:none}}
 </style>
 </head>
 <body>
@@ -146,13 +220,14 @@ footer{border-top:1px solid var(--rule);color:var(--mute);font-size:14px}
 
 <section class="view" id="small-business">
   <div class="band"><div class="wrap">
-    <h2 class="ptitle">For small businesses</h2>
-    <p class="lead">Northern Kentucky and Cincinnati business owners: how many calls did you miss this week? How much revenue did you leave on the table? I build AI tools that handle the busywork for you.</p>
-    <div class="cards"><article class="card"><h3 style="font-size:20px">AI receptionist</h3><p style="margin:0">Answers, takes messages and books appointments 24/7.</p></article><article class="card"><h3 style="font-size:20px">Automatic text-backs</h3><p style="margin:0">Missed calls get a text right away, so they don't turn into lost jobs.</p></article><article class="card"><h3 style="font-size:20px">Simple CRM</h3><p style="margin:0">Track your jobs, estimates, follow-ups and reviews in one place.</p></article><article class="card"><h3 style="font-size:20px">Clean, modern website</h3><p style="margin:0">A fast site that looks professional and is easy to use on a phone.</p></article><article class="card"><h3 style="font-size:20px">Local digital marketing</h3><p style="margin:0">Marketing targeted to your local market.</p></article><article class="card"><h3 style="font-size:20px">Office task automation</h3><p style="margin:0">The repetitive busywork, handled automatically.</p></article><article class="card"><h3 style="font-size:20px">Billing and reconciliation</h3><p style="margin:0">Automated billing, plus receipt and invoice reconciliation.</p></article><article class="card"><h3 style="font-size:20px">Scheduled follow-up calls</h3><p style="margin:0">Reminders and check-ins for recurring work.</p></article><article class="card"><h3 style="font-size:20px">Customer referral system</h3><p style="margin:0">Make it easy for happy customers to send you new ones.</p></article><article class="card"><h3 style="font-size:20px">Triggered Google reviews</h3><p style="margin:0">Ask for a review at the right moment, automatically.</p></article><article class="card"><h3 style="font-size:20px">Connections to your existing systems</h3><p style="margin:0">I interface with the tools you already use through their APIs.</p></article></div>
-    <p class="lead" style="margin:32px 0 20px">I spent 15 years building and supporting banking software, so I build things that work and keep your data safe.</p>
-    <p style="margin:0 0 28px"><a class="btn" href="#products">See my work</a></p>
-    <p style="margin:0"><a class="btn pri" href="mailto:Bobbyrayangel@gmail.com?subject=Small%20business%20inquiry">Email me</a></p>
+    <p class="eyebrow">AI AUTOMATION · NORTHERN KENTUCKY + CINCINNATI</p>
+    <h2 class="ptitle">How many calls did you miss this week?</h2>
+    <p class="lead">Small business owners in Northern Kentucky and Cincinnati: how much revenue did you leave on the table? I build AI tools that handle the busywork for you.</p>
+    <div class="svcs"><article class="svc"><span class="idx">01</span><h3>AI receptionist</h3><p>Answers, takes messages and books appointments 24/7.</p><span class="cta">View example <i aria-hidden="true">→</i></span><div class="ex"><p class="cap">A sample call to a made-up plumbing company.</p><div class="msg in"><b>Caller</b><span>Hi, my water heater is leaking in the basement.</span></div><div class="msg out"><b>AI</b><span>I’m sorry to hear that. Is water spreading, or is it a slow drip?</span></div><div class="msg in"><b>Caller</b><span>Slow drip, but it’s getting worse.</span></div><div class="msg out"><b>AI</b><span>Understood. What’s the address? I have a technician available tomorrow at 8:00 AM. Does that work?</span></div><div class="msg in"><b>Caller</b><span>Yes, that works.</span></div><ol class="flow"><li>Appointment lands on your calendar</li><li>Caller gets a confirmation text</li><li>You get a short summary of the call</li></ol><p class="cap">You choose the rules: what it can book, what it should never promise, and which calls it transfers straight to you.</p></div></article><article class="svc"><span class="idx">02</span><h3>Automatic text-backs</h3><p>Missed calls get a text right away, so they don’t turn into lost jobs.</p><span class="cta">View example <i aria-hidden="true">→</i></span><div class="ex"><p class="cap">What happens when you can’t pick up.</p><ol class="flow"><li>2:14 PM: a call comes in while you’re on a job and goes unanswered</li><li>2:14 PM: the caller gets a text automatically</li></ol><div class="msg out"><b>Text</b><span>Hi, this is Riverside Plumbing. Sorry we missed your call. What can we help you with? Reply here and we’ll get back to you quickly.</span></div><div class="msg in"><b>Customer</b><span>I need a quote for a bathroom remodel.</span></div><ol class="flow"><li>The lead is saved to your CRM with the full text thread</li><li>You get an alert, so you reply when you’re free instead of losing the job</li></ol></div></article><article class="svc"><span class="idx">03</span><h3>Simple CRM</h3><p>Track your jobs, estimates, follow-ups and reviews in one place.</p><span class="cta">View example <i aria-hidden="true">→</i></span><div class="ex"><p class="cap">A sample job board with made-up customers.</p><table><thead><tr><th>Customer</th><th>Job</th><th>Stage</th><th>Next step</th></tr></thead><tbody><tr><td>J. Martinez</td><td>Deck repair</td><td>Estimate sent</td><td>Follow up in 2 days</td></tr><tr><td>A. Carter</td><td>Gutter install</td><td>Scheduled</td><td>Crew Thursday 9 AM</td></tr><tr><td>R. Patel</td><td>Fence replacement</td><td>Complete</td><td>Review request sent</td></tr><tr><td>L. Nguyen</td><td>Kitchen faucet</td><td>New lead</td><td>Call back today</td></tr></tbody></table><p class="cap">Every customer has one record: calls, texts, estimates, photos and notes. Nothing lives in your head or on a sticky note.</p></div></article><article class="svc"><span class="idx">04</span><h3>Clean, modern website</h3><p>A fast site that looks professional and is easy to use on a phone.</p><span class="cta">View example <i aria-hidden="true">→</i></span><div class="ex"><p class="cap">What a good small business site includes.</p><ul><li>A tap-to-call button that follows the visitor down the page</li><li>Clear services and the towns you cover</li><li>A request or booking form that feeds straight into your CRM</li><li>Your best reviews and photos of your work</li><li>Fast loading and easy reading on a phone</li><li>Contact forms handled securely</li></ul></div></article><article class="svc"><span class="idx">05</span><h3>Local digital marketing</h3><p>Marketing targeted to your local market.</p><span class="cta">View example <i aria-hidden="true">→</i></span><div class="ex"><p class="cap">What a monthly report covers. It uses your real numbers, so none are shown here.</p><ul><li>How many people found you on Google, called, or asked for directions</li><li>The searches that brought them to you</li><li>New reviews and your rating trend</li><li>Leads by source, so you can see what’s worth paying for</li><li>What changed this month and what’s next</li></ul></div></article><article class="svc"><span class="idx">06</span><h3>Office task automation</h3><p>The repetitive busywork, handled automatically.</p><span class="cta">View example <i aria-hidden="true">→</i></span><div class="ex"><p class="cap">One example: a signed estimate comes back by email.</p><ol class="flow"><li>The system reads the email and the attachment</li><li>A job is created in your CRM</li><li>Your crew calendar is updated</li><li>The customer gets a confirmation message</li></ol><p class="cap">This replaces retyping the same details into your inbox, a spreadsheet and a calendar. Anything it isn’t sure about is flagged for you instead of guessed.</p></div></article><article class="svc"><span class="idx">07</span><h3>Billing and reconciliation</h3><p>Automated billing, plus receipt and invoice reconciliation.</p><span class="cta">View example <i aria-hidden="true">→</i></span><div class="ex"><p class="cap">Sample matching with made-up numbers.</p><table><thead><tr><th>Invoice</th><th>Amount</th><th>Receipt</th><th>Payment</th><th>Result</th></tr></thead><tbody><tr><td>#1042</td><td>$480</td><td>Found</td><td>Matched</td><td>OK</td></tr><tr><td>#1043</td><td>$1,250</td><td>Found</td><td>Not found</td><td>Flagged</td></tr><tr><td>#1044</td><td>$310</td><td>Found</td><td>Matched twice</td><td>Flagged: possible duplicate</td></tr></tbody></table><p class="cap">Routine items clear themselves. Exceptions land in front of you with the reason. This comes from 15 years of checking that totals balance.</p></div></article><article class="svc"><span class="idx">08</span><h3>Scheduled follow-up calls</h3><p>Reminders and check-ins for recurring work.</p><span class="cta">View example <i aria-hidden="true">→</i></span><div class="ex"><p class="cap">Example: a yearly furnace tune-up.</p><ol class="flow"><li>Day 0: the tune-up is marked complete</li><li>Day 150: an automated call or text goes out</li></ol><div class="msg out"><b>Message</b><span>It’s been about five months since your furnace tune-up. Want to book your next one before the cold hits?</span></div><ol class="flow"><li>The customer picks a time and it goes on your calendar</li><li>A reminder goes out the day before</li><li>The cycle repeats next year</li></ol></div></article><article class="svc"><span class="idx">09</span><h3>Customer referral system</h3><p>Make it easy for happy customers to send you new ones.</p><span class="cta">View example <i aria-hidden="true">→</i></span><div class="ex"><p class="cap">Example text sent after a finished job.</p><div class="msg out"><b>Text</b><span>Thanks for choosing Riverside Plumbing, Dana! Know someone who needs a plumber? Send them your personal link and you both get $25 off your next service.</span></div><ol class="flow"><li>Each customer gets their own referral link</li><li>New leads are tied back to who sent them</li><li>You see your best referrers in the CRM</li></ol><p class="cap">The reward amount is yours to choose.</p></div></article><article class="svc"><span class="idx">10</span><h3>Triggered Google reviews</h3><p>Ask for a review at the right moment, automatically.</p><span class="cta">View example <i aria-hidden="true">→</i></span><div class="ex"><p class="cap">Example timing and message.</p><ol class="flow"><li>The job is marked complete</li><li>Two hours later, the customer gets a text</li></ol><div class="msg out"><b>Text</b><span>Thanks for choosing us today! If we did a good job, would you leave us a quick Google review? It helps other neighbors find us. [link]</span></div><p class="cap">Every customer gets the same request. If someone replies with a complaint instead, you get an alert so you can make it right.</p></div></article><article class="svc"><span class="idx">11</span><h3>Connections to your existing systems</h3><p>I interface with the tools you already use through their APIs.</p><span class="cta">View example <i aria-hidden="true">→</i></span><div class="ex"><p class="cap">Example: one job, no retyping.</p><ol class="flow"><li>A job is marked complete in your CRM</li><li>The invoice is created in your accounting software</li><li>The customer is sent a payment link</li><li>The payment is recorded back on the job</li></ol><p class="cap">I connect the tools you already pay for so data moves on its own, with checks along the way so mistakes get flagged instead of passed along.</p></div></article></div>
+    <div class="trust"><span class="eyebrow">BACKGROUND</span><p>I spent 15 years building and supporting banking software, so I build things that work and keep your data safe.</p></div>
+    <p class="actions"><a class="btn pri" href="mailto:Bobbyrayangel@gmail.com?subject=Small%20business%20inquiry">Email me</a> <a class="btn" href="#products">See my work</a></p>
   </div></div>
+  <dialog id="exdlg" aria-labelledby="exttl"><div class="dhead"><span class="eyebrow">EXAMPLE · ILLUSTRATIVE</span><button type="button" class="x" aria-label="Close">×</button></div><h3 id="exttl"></h3><div id="exbody"></div><p class="dfoot">Made-up business and sample data, to show how it works. Not a real client result.</p></dialog>
 </section>
 
 <section class="view" id="contact">
@@ -179,6 +254,13 @@ const show=()=>{const h=location.hash.slice(1);const v=views.includes(h)?h:'home
  for(const a of document.querySelectorAll('.links a'))a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+v),a.getAttribute('href')==='#'+v&&a.setAttribute('aria-current','page');
  window.scrollTo(0,0)};
 window.addEventListener('hashchange',show);show();
+{const dlg=document.getElementById('exdlg');
+const open=c=>{document.getElementById('exttl').textContent=c.querySelector('h3').textContent;document.getElementById('exbody').innerHTML=c.querySelector('.ex').innerHTML;dlg.showModal();dlg.scrollTop=0};
+for(const c of document.querySelectorAll('.svc')){c.tabIndex=0;c.setAttribute('role','button');c.setAttribute('aria-haspopup','dialog');
+ c.addEventListener('click',()=>open(c));
+ c.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open(c)}})}
+dlg.querySelector('.x').addEventListener('click',()=>dlg.close());
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()})}
 }
 </script>
 </body>

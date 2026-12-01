@@ -62,7 +62,7 @@
     resetParams() { params = {}; writeHash(); render(); },
     refresh() {},
     setLink() {},
-    colors: ['#0b5d63', '#c2410c', '#6d5bd0', '#4d7c0f'],
+    colors: ['#4de1d2', '#ff9f5a', '#a78bfa', '#a3e635'],
   };
 
   params = readHash();
