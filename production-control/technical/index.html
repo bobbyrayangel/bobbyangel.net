@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Production Control Dashboard: Technical Deployment | Bobby Angel</title>
+<meta name="description" content="How I built and deployed a production control dashboard for a manufacturing client: Cloudflare Pages, Supabase Auth, Postgres with row-level security, and three user roles.">
+<link rel="canonical" href="https://bobbyangel.net/production-control/technical/">
+<meta name="theme-color" content="#060c11">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Bobby Angel">
+<meta property="og:title" content="Production Control Dashboard: Technical Deployment | Bobby Angel">
+<meta property="og:description" content="Cloudflare Pages, Supabase Auth, Postgres with row-level security, and three user roles.">
+<meta property="og:url" content="https://bobbyangel.net/production-control/technical/">
+<meta property="og:image" content="https://bobbyangel.net/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://bobbyangel.net/og.png">
+<link rel="icon" href="/headshot.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/site.css">
+<style>
+.tw{max-width:860px}
+.tw h2{font-size:26px;font-weight:600;margin:44px 0 12px}
+.tw p,.tw li{max-width:72ch}
+.tw ol,.tw ul{padding-left:22px}.tw li{margin-bottom:8px}
+.tw table{font-size:15px}
+.tw td:first-child{width:auto;white-space:nowrap}
+.tw code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.9em;color:var(--teal)}
+.tw pre{background:var(--soft);border:1px solid var(--rule);border-radius:6px;padding:14px 16px;overflow-x:auto;font-size:13.5px;line-height:1.5}
+.tw pre code{color:var(--ink)}
+.tw .diagram{border:1px solid var(--rule);border-radius:6px;padding:12px;background:var(--soft);margin:16px 0}
+.tw .diagram svg{display:block;width:100%;height:auto}
+.crumb{font-size:14px;color:var(--mute);margin:0 0 16px}
+@media(max-width:600px){.tw td:first-child{white-space:normal}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<nav aria-label="Main"><div class="wrap">
+  <a class="brand" href="/">Bobby Angel</a>
+  <div class="links"><a href="/">Home</a><a href="/experience/">Experience</a><a href="/products/" aria-current="page">Products</a><a href="/contact/">Contact</a></div>
+</div></nav>
+<main id="main">
+<article class="band"><div class="wrap tw">
+<p class="crumb"><a href="/products/">Products</a> / Production Control Dashboard</p>
+<h1 class="ptitle">Production Control Dashboard: Technical Deployment</h1>
+<p class="lead">I turned a production control storyboard into a working web app that tracks every part number through each shop station, with sign-in and three permission levels. <a href="/production-control/">Try the demo</a> (fictional data).</p>
+
+<h2>Project summary</h2>
+<table>
+<tbody>
+<tr><td>Client</td><td>Manufacturing company (name withheld)</td></tr>
+<tr><td>My role</td><td>Designer and developer: storyboard, front end, database, access rules, deployment</td></tr>
+<tr><td>Problem</td><td>Part status lived in spreadsheets, so nobody could see at a glance which parts were at which stage, which were late, or which assemblies could be built</td></tr>
+<tr><td>Delivered</td><td>A JavaScript dashboard behind a login page, hosted on Cloudflare, with sign-in and data in Supabase</td></tr>
+<tr><td>Users</td><td>Admins, superusers and station leads, each with different read and write rights</td></tr>
+</tbody>
+</table>
+<p>The first version was a storyboard prototype built as a Claude dashboard. I converted it into a standalone JavaScript app, moved its data into Postgres tables, and added real sign-in and server-side access rules.</p>
+
+<h2>Architecture</h2>
+<p>The app is a static JavaScript site with no application server: Cloudflare serves the files, and the browser calls Supabase directly for sign-in and data.</p>
+<div class="diagram">
+<svg viewBox="0 0 760 352" role="img" aria-label="The browser talks straight to Supabase, and Postgres enforces every role" font-family="Inter,system-ui,sans-serif" font-size="11.5">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#5d7486"/></marker></defs>
+<text x="30" y="34" font-size="15" font-weight="600" fill="#e6eef2">The browser talks straight to Supabase, and Postgres enforces every role</text>
+<g fill="none" stroke="#5d7486" stroke-width="1.25">
+<path d="M230 110H280" marker-end="url(#arr)"/><path d="M480 110H530" marker-end="url(#arr)"/>
+<path d="M590 146V180H396V240" marker-end="url(#arr)"/><path d="M670 146V240" marker-end="url(#arr)"/>
+<path d="M230 276H296" marker-start="url(#arr)" marker-end="url(#arr)"/>
+</g>
+<g stroke="#5d7486" stroke-width="1.25" fill="none">
+<rect x="30" y="74" width="200" height="72" rx="8"/><rect x="280" y="74" width="200" height="72" rx="8"/><rect x="530" y="74" width="200" height="72" rx="8"/>
+<rect x="280" y="200" width="450" height="128" rx="8" fill="#0f1f2b"/>
+<rect x="296" y="240" width="200" height="72" rx="8"/><rect x="30" y="240" width="200" height="72" rx="8"/>
+</g>
+<rect x="514" y="240" width="200" height="72" rx="8" fill="rgba(77,225,210,.12)" stroke="#4de1d2" stroke-width="2"/>
+<g fill="#e6eef2" font-size="13" font-weight="600">
+<text x="46" y="98">Private GitHub repo</text><text x="296" y="98">Cloudflare Pages</text><text x="546" y="98">User's browser</text>
+<text x="296" y="222">Supabase</text><text x="312" y="264">Supabase Auth</text><text x="530" y="264">Postgres + RLS</text><text x="46" y="264">Identity provider</text>
+</g>
+<g fill="#8da3b0">
+<text x="46" y="114">Login page, dashboard JS,</text><text x="46" y="130">SQL migrations</text>
+<text x="296" y="114">Builds and hosts the site</text><text x="296" y="130">on every push to main</text>
+<text x="546" y="114">Login page + dashboard,</text><text x="546" y="130">anon key + session token</text>
+<text x="312" y="280">OAuth sign-in,</text><text x="312" y="296">issues the session token</text>
+<text x="46" y="280">Confirms who the</text><text x="46" y="296">user is</text>
+<text x="255" y="102" text-anchor="middle">push</text><text x="505" y="102" text-anchor="middle">serves</text>
+<text x="493" y="172" text-anchor="middle">sign in</text><text x="662" y="196" text-anchor="end">data, with session token</text>
+<text x="263" y="268" text-anchor="middle">OAuth</text>
+</g>
+<g fill="#e6eef2"><text x="530" y="280">6 tables, role policies,</text><text x="530" y="296">lead functions, audit log</text></g>
+</svg>
+</div>
+<p>GitHub feeds Cloudflare, Cloudflare serves the page, and every data call goes from the browser to Postgres, where row-level security decides what each role may see or change.</p>
+
+<h2>Authentication and roles</h2>
+<p>People sign in on the main login page with OAuth through Supabase Auth; the app never handles passwords. After sign-in, the user's role comes from their profile row, and Postgres checks that role on every read and write.</p>
+<ol>
+<li>The login page sends the user to the OAuth provider through Supabase Auth.</li>
+<li>Supabase returns a session token, and the app loads the user's profile and role.</li>
+<li>The dashboard shows only the controls that role may use.</li>
+<li>Every query carries the token, so Postgres row-level security decides what is actually returned or saved.</li>
+</ol>
+<table>
+<thead><tr><th>Action</th><th>Admin</th><th>Superuser</th><th>Lead</th></tr></thead>
+<tbody>
+<tr><td>See all parts, jobs and assemblies</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+<tr><td>Add notes to a part</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+<tr><td>Move a part to the next stage</td><td>Yes</td><td>Yes</td><td>Own station only</td></tr>
+<tr><td>Flag a hold</td><td>Yes</td><td>Yes</td><td>Own station only</td></tr>
+<tr><td>Release a hold, set any stage</td><td>Yes</td><td>Yes</td><td>No</td></tr>
+<tr><td>Add parts, import and export</td><td>Yes</td><td>Yes</td><td>No</td></tr>
+<tr><td>Manage users, roles and settings</td><td>Yes</td><td>No</td><td>No</td></tr>
+</tbody>
+</table>
+<p>Hiding a button in the browser is only a convenience. The rule that counts is the database policy, so a user who edits the page still cannot change data their role does not allow.</p>
+
+<h2>Data model</h2>
+<p>Six Postgres tables hold the shop's state; a part's current station is one column, and every change also writes a row to the activity log.</p>
+<table>
+<thead><tr><th>Table</th><th>One row per</th><th>Key columns</th></tr></thead>
+<tbody>
+<tr><td><code>profiles</code></td><td>Signed-in person</td><td><code>id</code> (= Supabase user id), <code>name</code>, <code>role</code> (admin, superuser, lead), <code>station_id</code> (leads only)</td></tr>
+<tr><td><code>stations</code></td><td>Shop stage</td><td><code>id</code>, <code>name</code>, <code>sort_order</code> (Saw, CNC, Weld, QC, Paint, Assembly, Shipped)</td></tr>
+<tr><td><code>jobs</code></td><td>Customer job</td><td><code>id</code>, <code>customer</code>, <code>due_date</code>, <code>priority</code></td></tr>
+<tr><td><code>assemblies</code></td><td>Assembly on a job</td><td><code>id</code>, <code>part_number</code>, <code>job_id</code>, <code>qty</code>, <code>due_date</code></td></tr>
+<tr><td><code>parts</code></td><td>Part number on an assembly's bill of materials</td><td><code>id</code>, <code>part_number</code>, <code>assembly_id</code>, <code>qty</code>, <code>station_id</code>, <code>due_date</code>, <code>hold_reason</code>, <code>moved_at</code></td></tr>
+<tr><td><code>activity</code></td><td>Change made</td><td><code>id</code>, <code>part_id</code>, <code>user_id</code>, <code>action</code>, <code>detail</code>, <code>created_at</code></td></tr>
+</tbody>
+</table>
+<p>Status is computed, not stored: a part is late when its due date has passed, at risk inside the warning window, and blocked when it has a hold reason. An assembly is ready to build when every part on it has reached the Assembly station.</p>
+
+<h2>Row-level security</h2>
+<p>Row-level security is on for every table, so the database enforces each role's rights no matter what the browser sends. Admins and superusers write through table policies; leads have no direct update rights and change parts only through two database functions that check their station.</p>
+<p>Two helper functions read the signed-in user's profile:</p>
+<pre><code>create function public.my_role() returns text
+  language sql stable security definer set search_path = public
+  as $$ select role from profiles where id = auth.uid() $$;
+
+create function public.my_station() returns bigint
+  language sql stable security definer set search_path = public
+  as $$ select station_id from profiles where id = auth.uid() $$;</code></pre>
+<p>Policies on <code>parts</code> (the same pattern covers <code>jobs</code> and <code>assemblies</code>):</p>
+<pre><code>alter table parts enable row level security;
+
+create policy "signed-in users read parts" on parts
+  for select to authenticated using (true);
+
+create policy "planners change parts" on parts
+  for all to authenticated
+  using (my_role() in ('admin', 'superuser'))
+  with check (my_role() in ('admin', 'superuser'));</code></pre>
+<p>The lead path is a function, because a policy cannot compare a row's old and new values:</p>
+<pre><code>create function public.advance_part(p_id bigint) returns void
+  language plpgsql security definer set search_path = public as $$
+begin
+  update parts set station_id = station_id + 1, moved_at = now()
+   where id = p_id and hold_reason is null
+     and (my_role() in ('admin', 'superuser')
+          or (my_role() = 'lead' and station_id = my_station()));
+  if not found then raise exception 'not allowed'; end if;
+  insert into activity (part_id, user_id, action) values (p_id, auth.uid(), 'advance');
+end $$;</code></pre>
+<p>A matching <code>flag_hold(p_id, reason)</code> function lets a lead place a hold on a part at their station. Station ids follow the route order, so adding 1 moves a part to the next stage. Only admins can update <code>profiles</code>, so nobody can raise their own role.</p>
+
+<h2>Hosting and deployment</h2>
+<p>The code lives in a private GitHub repository, and Cloudflare Pages deploys it on every push to the main branch; there is no server of my own to maintain.</p>
+<ol>
+<li><b>Repository.</b> A private GitHub repo holds the login page, the dashboard JavaScript, and the SQL migrations for the schema and policies.</li>
+<li><b>Database.</b> I applied the migrations to the Supabase project, which created the tables, helper functions and row-level security policies.</li>
+<li><b>Sign-in.</b> In Supabase Auth I turned on the OAuth provider and added the Cloudflare site address as the allowed redirect URL.</li>
+<li><b>Hosting.</b> I connected the repo to Cloudflare Pages. A push to <code>main</code> publishes the site, and every other branch gets its own preview address for testing.</li>
+<li><b>Configuration.</b> The Supabase project URL and the public anon key are set as Cloudflare Pages environment variables and read by the front end. The service-role key never goes to the browser or the repo.</li>
+<li><b>Release.</b> Changes are tested on a preview branch, then merged to <code>main</code>, which Cloudflare deploys within a few minutes. A bad release is rolled back by redeploying the previous build in Cloudflare.</li>
+</ol>
+
+<h2>Operations, security and the public demo</h2>
+<p>The production app holds the client's data and stays private; a separate public demo with fictional data shows how it works.</p>
+<ul>
+<li><b>Security.</b> Only signed-in users get data, every write is checked by a database policy, and the browser only ever holds the public anon key.</li>
+<li><b>Audit trail.</b> Every move, hold and note writes a row to <code>activity</code> with the user and time, so leads and planners can see who changed what.</li>
+<li><b>User management.</b> An admin assigns each new user's role and, for leads, their station. New sign-ins have no write rights until an admin assigns a role.</li>
+<li><b>Backups.</b> Supabase keeps the Postgres backups for the project.</li>
+<li><b>Public demo.</b> The <a href="/production-control/">demo on this site</a> runs the same screens on fictional parts and jobs. It swaps OAuth for a role picker and saves to the visitor's browser, so no client data is ever exposed.</li>
+</ul>
+<p class="btns"><a class="btn pri" href="/production-control/" style="color:#06231f">Try the demo</a><a class="btn" href="/products/">Back to Products</a></p>
+</div></article>
+</main>
+<footer class="band" style="padding-block:24px"><div class="wrap">© 2026 Bobby Angel · bobbyangel.net</div></footer>
+</body>
+</html>
