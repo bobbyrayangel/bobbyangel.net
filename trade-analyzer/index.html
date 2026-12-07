@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trade Strategy Analyzer: profit factor, MAE/MFE and risk of ruin | Bobby Angel</title>
+<meta name="description" content="Free trade log analyzer that runs in your browser. Upload a CSV of closed trades to see profit factor, win rate, average win and loss, MAE/MFE and Monte Carlo risk of ruin. No data is uploaded.">
+<link rel="canonical" href="https://bobbyangel.net/trade-analyzer/">
+<meta name="theme-color" content="#060c11">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Bobby Angel">
+<meta property="og:title" content="Trade Strategy Analyzer | Bobby Angel">
+<meta property="og:description" content="Upload a CSV of closed trades and see profit factor, win rate, MAE/MFE and Monte Carlo risk of ruin. Runs in your browser; no data is uploaded.">
+<meta property="og:url" content="https://bobbyangel.net/trade-analyzer/">
+<meta property="og:image" content="https://bobbyangel.net/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Bobby Angel: banking-tech veteran building AI tools for financial operations">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Trade Strategy Analyzer | Bobby Angel">
+<meta name="twitter:description" content="Upload a CSV of closed trades and see profit factor, win rate, MAE/MFE and Monte Carlo risk of ruin. Runs in your browser; no data is uploaded.">
+<meta name="twitter:image" content="https://bobbyangel.net/og.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Trade Strategy Analyzer","url":"https://bobbyangel.net/trade-analyzer/","description":"Browser-based trade log analyzer: profit factor, win rate, MAE/MFE and Monte Carlo risk of ruin. No data leaves the browser.","applicationCategory":"FinanceApplication","operatingSystem":"Any","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"Bobby Angel","url":"https://bobbyangel.net/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://bobbyangel.net/"},{"@type":"ListItem","position":2,"name":"Products","item":"https://bobbyangel.net/products/"},{"@type":"ListItem","position":3,"name":"Trade Strategy Analyzer","item":"https://bobbyangel.net/trade-analyzer/"}]}]}</script>
+<link rel="icon" href="/headshot.jpg">
+<link rel="apple-touch-icon" href="/headshot.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/trade-analyzer/css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<nav class="site-nav" aria-label="Main"><div class="navwrap">
+  <a class="brand" href="/">Bobby Angel</a>
+  <div class="links"><a href="/">Home</a><a href="/experience/">Experience</a><a href="/products/">Products</a><a href="/contact/">Contact</a></div>
+</div></nav>
+<header class="top" id="main">
+  <div class="wrap">
+    <p class="eyebrow">PRODUCTS / TRADE ANALYZER</p>
+    <h1>Trade Strategy Analyzer</h1>
+    <p class="lede">Upload a CSV of your closed trades and see how your strategy really performs: profit factor, win rate, typical stop and target, when you trade, risk of ruin, and (with price data) how far trades went against and for you.</p>
+    <p class="privacy"><span class="dot" aria-hidden="true"></span>Runs in your browser. Your files are read by this page only. Nothing is uploaded to a server.</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <!-- Step 1 & 2: files -->
+  <section class="grid2" id="uploads">
+    <div class="card drop" id="drop-trades" tabindex="0">
+      <h2><span class="step">1</span> Your trades <span class="req">required</span></h2>
+      <p>A CSV export from your broker or platform: one row per closed trade. Column names don't matter; they're detected automatically.</p>
+      <div class="row">
+        <label class="btn primary">Choose trades CSV<input type="file" id="file-trades" accept=".csv,.txt,.tsv,text/csv" hidden></label>
+        <button class="btn" id="sample-trades" type="button">Try sample trades</button>
+      </div>
+      <p class="hint">…or drop the file here.</p>
+      <p class="status" id="status-trades"></p>
+    </div>
+    <div class="card drop" id="drop-ohlc" tabindex="0">
+      <h2><span class="step">2</span> Price data <span class="opt">optional</span></h2>
+      <p>OHLC bars (time, open, high, low, close) covering the period you traded. Needed for <b>MAE / MFE</b>: how far each trade moved against and in favor of you.</p>
+      <div class="row">
+        <label class="btn">Choose price CSV<input type="file" id="file-ohlc" accept=".csv,.txt,.tsv,text/csv" hidden></label>
+        <button class="btn" id="sample-ohlc" type="button">Try sample prices</button>
+      </div>
+      <p class="hint">…or drop the file here.</p>
+      <p class="status" id="status-ohlc"></p>
+    </div>
+  </section>
+
+  <!-- Column mapping -->
+  <section class="card" id="mapping" hidden>
+    <details id="mapping-details">
+      <summary><h2>Columns we found in your trades file</h2> <span class="sumnote" id="mapping-summary"></span></summary>
+      <p class="muted">Check the matches below. If something is wrong or missing, pick the right column from the list. The results update as you go.</p>
+      <div class="map-grid" id="map-trades"></div>
+      <div class="opts">
+        <label>Currency symbol <input type="text" id="opt-currency" value="$" maxlength="4" size="3"></label>
+        <label>Date format
+          <select id="opt-date"><option value="auto">Detect automatically</option><option value="mdy">Month first (MM/DD/YYYY)</option><option value="dmy">Day first (DD/MM/YYYY)</option></select>
+        </label>
+        <label title="Only used when there is no P&L column and profit has to be calculated from prices">Point value (money per 1.0 price move, per unit)
+          <input type="number" id="opt-pv" value="1" min="0" step="any">
+        </label>
+        <label class="check"><input type="checkbox" id="opt-fees"> Subtract commission &amp; swap columns from P&amp;L</label>
+      </div>
+      <h3>First rows of your file</h3>
+      <div class="table-scroll"><table class="preview" id="preview-trades"></table></div>
+    </details>
+  </section>
+
+  <section class="card" id="mapping-ohlc" hidden>
+    <details id="mapping-ohlc-details">
+      <summary><h2>Columns we found in your price file</h2> <span class="sumnote" id="mapping-ohlc-summary"></span></summary>
+      <div class="map-grid" id="map-ohlc"></div>
+      <div class="opts" id="ohlc-assign-wrap" hidden>
+        <label>This price data is for
+          <select id="ohlc-assign"></select>
+        </label>
+      </div>
+      <h3>First rows of your price file</h3>
+      <div class="table-scroll"><table class="preview" id="preview-ohlc"></table></div>
+    </details>
+  </section>
+
+  <!-- Results -->
+  <div id="results" hidden>
+    <section class="card summary">
+      <h2>Your strategy in plain words</h2>
+      <ul id="narrative" class="narrative"></ul>
+      <p class="muted small" id="data-notes"></p>
+    </section>
+
+    <section class="card">
+      <h2>Performance</h2>
+      <div class="kpis" id="kpis"></div>
+    </section>
+
+    <section class="card">
+      <h2>Equity curve</h2>
+      <p class="muted small">Running total of profit and loss, trade by trade.</p>
+      <div class="chart" id="chart-equity" data-height="280"></div>
+      <h3>Drawdown</h3>
+      <p class="muted small">How far below its previous high the running total was after each trade.</p>
+      <div class="chart" id="chart-dd" data-height="150"></div>
+    </section>
+
+    <section class="card">
+      <h2>Profit / loss distribution</h2>
+      <p class="muted small">How many trades ended in each P&amp;L range. <span class="key pos"></span> winning ranges <span class="key neg"></span> losing ranges</p>
+      <div class="chart" id="chart-hist" data-height="240"></div>
+      <div id="r-hist-wrap" hidden>
+        <h3>Result in R (multiples of the risk you took)</h3>
+        <p class="muted small">1R = the distance from entry to your stop loss. −1R is a full stop-out, +2R means you made twice what you risked.</p>
+        <div class="chart" id="chart-rhist" data-height="200"></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Strategy profile</h2>
+      <h3>By instrument</h3>
+      <div class="table-scroll"><table class="data" id="tbl-symbols"></table></div>
+      <h3>Long vs short</h3>
+      <div class="table-scroll"><table class="data" id="tbl-sides"></table></div>
+      <div class="grid2 tight" id="timing-charts">
+        <div>
+          <h3>Net P&amp;L by entry hour</h3>
+          <div class="chart" id="chart-hour" data-height="200"></div>
+        </div>
+        <div>
+          <h3>Net P&amp;L by weekday</h3>
+          <div class="chart" id="chart-dow" data-height="200"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" id="ror">
+      <h2>Risk of ruin</h2>
+      <p class="muted small">We replay your own trades in random order thousands of times (a Monte Carlo simulation) to estimate how likely it is that the account falls by a given amount. It assumes your future trades look like your past ones.</p>
+      <div class="opts">
+        <label>Account size <input type="number" id="ror-balance" min="1" step="any"></label>
+        <label>Risk per trade (= your average loss) <input type="number" id="ror-risk" min="0" step="any"></label>
+        <label>"Ruin" means losing <select id="ror-level"><option value="0.2">20%</option><option value="0.3">30%</option><option value="0.5" selected>50%</option><option value="1">100%</option></select> of the account</label>
+        <label>Over the next <input type="number" id="ror-horizon" value="500" min="10" max="5000" step="10"> trades</label>
+      </div>
+      <div id="ror-out"></div>
+      <div class="chart" id="chart-ror" data-height="260"></div>
+    </section>
+
+    <section class="card" id="maemfe">
+      <h2>MAE / MFE: how far trades went against and for you</h2>
+      <p class="muted small"><b>MAE</b> (maximum adverse excursion) is the worst price move against a trade while it was open. <b>MFE</b> (maximum favorable excursion) is the best move in its favor. Together they show whether your stops are too tight or too loose and how much profit you leave on the table.</p>
+      <div id="mae-out"></div>
+      <div class="grid2 tight" id="mae-charts" hidden>
+        <div>
+          <h3 id="mae-title">MAE vs result</h3>
+          <div class="chart" id="chart-mae" data-height="260"></div>
+        </div>
+        <div>
+          <h3 id="mfe-title">MFE vs result</h3>
+          <div class="chart" id="chart-mfe" data-height="260"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>All trades</h2>
+      <div class="table-scroll tall"><table class="data" id="tbl-trades"></table></div>
+    </section>
+  </div>
+</main>
+
+<p class="wrap foot">Educational analysis of past trades, not financial advice. Past results don't guarantee future ones.</p>
+<footer class="site-foot"><div class="navwrap">© 2026 Bobby Angel · <a href="/">bobbyangel.net</a> · <a href="/products/">More products</a></div></footer>
+
+<script src="/trade-analyzer/js/csv.js"></script>
+<script src="/trade-analyzer/js/detect.js"></script>
+<script src="/trade-analyzer/js/analysis.js"></script>
+<script src="/trade-analyzer/js/charts.js"></script>
+<script src="/trade-analyzer/js/samples.js"></script>
+<script src="/trade-analyzer/js/app.js"></script>
+</body>
+</html>
