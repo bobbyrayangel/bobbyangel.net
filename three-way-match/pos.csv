@@ -1,0 +1,7 @@
+po_number,vendor,item,unit,qty_ordered,unit_price,coa_required
+PO-1001,Example Minerals Co,Magnesium citrate,kg,600,3.85,yes
+PO-1002,Sample Botanicals LLC,Ashwagandha root extract,kg,200,42.00,yes
+PO-1003,Demo Packaging Inc,60-count bottle,each,10000,0.18,no
+PO-1004,Example Minerals Co,Zinc gluconate,kg,100,11.50,yes
+PO-1005,Sample Botanicals LLC,Turmeric extract,kg,200,28.00,yes
+PO-1006,Demo Packaging Inc,Shipping carton,each,1000,0.95,no
