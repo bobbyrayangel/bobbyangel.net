@@ -19,6 +19,7 @@ This script checks every invoice against eight rules:
     VENDOR     - the PO was issued to a different vendor than the one billing us
     PRICE      - the unit price is more than 1% off the price we agreed to on the PO
     QUANTITY   - we're being billed for more than we actually received
+                 (counts every earlier invoice on the same PO, so split billing is caught)
     DUPLICATE  - the same vendor sent the same invoice number twice
     NO CoA     - an ingredient arrived without a certificate of analysis on file
                  (supplement makers need this under cGMP rules before using an ingredient)
@@ -82,7 +83,7 @@ def money(x):
 # ---------------------------------------------------------------------------
 # THE CORE LOGIC — checks ONE invoice against all the rules
 # ---------------------------------------------------------------------------
-def check_invoice(inv, pos_by_number, receipts_by_po, seen):
+def check_invoice(inv, pos_by_number, receipts_by_po, seen, billed_by_po):
     """
     Check a single invoice and return a list of problems found.
 
@@ -93,6 +94,8 @@ def check_invoice(inv, pos_by_number, receipts_by_po, seen):
                           (a PO can have more than one delivery, so each value is a list)
         seen            - a set of (vendor, invoice_number) pairs already processed,
                           used to catch duplicate invoices
+        billed_by_po    - quantity already billed on each PO by earlier invoices,
+                          e.g. {"PO-1001": 500.0}. Updated here after each invoice.
 
     Returns:
         A list of tuples: (code, plain-English reason, dollars at risk)
@@ -110,7 +113,8 @@ def check_invoice(inv, pos_by_number, receipts_by_po, seen):
     # We check vendor + invoice number together because two different vendors
     # could both happen to use invoice number "1001".
     key = (inv["vendor"], inv["invoice_number"])
-    if key in seen:
+    is_duplicate = key in seen
+    if is_duplicate:
         # The whole invoice amount is at risk: paying it would be paying twice.
         issues.append(("DUPLICATE", f"Invoice {inv['invoice_number']} was already processed.", total))
 
@@ -155,14 +159,31 @@ def check_invoice(inv, pos_by_number, receipts_by_po, seen):
     receipts = receipts_by_po.get(po["po_number"], [])   # empty list if nothing received
     received = sum(float(r["qty_received"]) for r in receipts)
 
+    # A vendor can split one overbill across several invoices (e.g. 500 received,
+    # then two invoices for 300 each). Each invoice looks fine alone, so we add
+    # this invoice to everything already billed on the same PO before comparing.
+    earlier = billed_by_po.get(po["po_number"], 0.0)
+    billed_total = earlier + qty
+
     if not receipts:
         # Billed for something that hasn't shown up at all.
         issues.append(("NOT RECEIVED", "Nothing has been received against this PO.", total))
-    elif qty > received:
-        # Billed for more than arrived. The overbilled amount is what's at risk.
-        over = (qty - received) * price
-        issues.append(("QUANTITY", f"Billed {qty:,g} but only {received:,g} received. "
-                                   f"Overbilled {money(over)}.", over))
+    elif billed_total > received and not is_duplicate:
+        # Billed for more than arrived. The overbilled amount is what's at risk,
+        # but never more than this invoice's own quantity.
+        # (A duplicate is skipped here: it is already held for its full amount.)
+        over = min(billed_total - received, qty) * price
+        if earlier:
+            reason = (f"Billed {qty:,g} here plus {earlier:,g} on earlier invoices = {billed_total:,g}, "
+                      f"but only {received:,g} received. Overbilled {money(over)}.")
+        else:
+            reason = f"Billed {qty:,g} but only {received:,g} received. Overbilled {money(over)}."
+        issues.append(("QUANTITY", reason, over))
+
+    # Record this invoice's quantity against the PO for the next invoices.
+    # A duplicate is not counted: it is the same bill sent twice, already held above.
+    if not is_duplicate:
+        billed_by_po[po["po_number"]] = billed_total
 
     # -- RULE: NO CoA ------------------------------------------------------
     # Ingredients (not packaging) need a certificate of analysis — the supplier's
@@ -200,9 +221,10 @@ def run(review=False):
 
     # Step 3: check every invoice, in the order it appears in the file.
     seen = set()      # tracks (vendor, invoice_number) pairs we've already processed
+    billed_by_po = {} # quantity billed so far on each PO, across all invoices
     results = []      # each entry: (invoice row, status, list of issues)
     for inv in invoices:
-        issues = check_invoice(inv, pos_by_number, receipts_by_po, seen)
+        issues = check_invoice(inv, pos_by_number, receipts_by_po, seen, billed_by_po)
         # Mark this invoice as seen AFTER checking it, so the FIRST copy passes
         # and only the SECOND copy gets flagged as a duplicate.
         seen.add((inv["vendor"], inv["invoice_number"]))

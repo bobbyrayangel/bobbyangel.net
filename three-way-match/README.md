@@ -8,7 +8,7 @@ Accounts payable check for a supplement manufacturer. Before an invoice is paid,
 | `receipts.csv` | Receiving log: what came in, the lot number, and whether the CoA is on file |
 | `invoices.csv` | Vendor invoices: what the vendor wants to be paid |
 
-Each invoice is checked against eight rules: NO PO, VENDOR, PRICE (more than 1% off the PO), QUANTITY, NOT RECEIVED, DUPLICATE, NO CoA and MATH. An invoice that fails any rule goes on HOLD. With `--review`, a person can approve a held invoice only by typing a reason, which is saved with a timestamp to `approvals_log.csv` for audit.
+Each invoice is checked against eight rules: NO PO, VENDOR, PRICE (more than 1% off the PO), QUANTITY (counts every earlier invoice on the same PO, so an overbill split across invoices is caught), NOT RECEIVED, DUPLICATE, NO CoA and MATH. An invoice that fails any rule goes on HOLD. With `--review`, a person can approve a held invoice only by typing a reason, which is saved with a timestamp to `approvals_log.csv` for audit.
 
 Python standard library only. Nothing to install.
 
@@ -21,7 +21,7 @@ python match.py --review   # same, then asks a person to approve or keep each ho
 
 ## Sample data
 
-All vendors, items, lots and amounts in the CSV files are fictional. The sample data triggers each of the eight rules at least once.
+All vendors, items, lots and amounts in the CSV files are fictional. The sample data triggers each of the eight rules at least once. INV-5010 and INV-5011 show a split overbill: each bills 300 kg against 500 kg received, so the second one is held.
 
 ## Output with the sample data
 
@@ -51,17 +51,22 @@ INV-5006  Demo Packaging Inc         PO-1006      $950.00   HOLD
 INV-5007  Placeholder Supply Co      PO-1099    $1,000.00   HOLD
     [NO PO] PO-1099 isn't on file. Purchase was never approved.
 
-INV-5008  Placeholder Supply Co      PO-1002      $420.00   HOLD
-    [VENDOR] PO-1002 was issued to Sample Botanicals LLC.
+INV-5008  Placeholder Supply Co      PO-1001       $38.50   HOLD
+    [VENDOR] PO-1001 was issued to Example Minerals Co.
 
 INV-5009  Example Minerals Co        PO-1001      $400.00   HOLD
     [MATH] Total $400.00 doesn't equal 100 x $3.85.
 
+INV-5010  Example Minerals Co        PO-1007    $2,760.00   READY TO PAY
+
+INV-5011  Example Minerals Co        PO-1007    $2,760.00   HOLD
+    [QUANTITY] Billed 300 here plus 300 on earlier invoices = 600, but only 500 received. Overbilled $920.00.
+
 ======================================================================
-Invoices checked: 10   Billed: $23,865.00
-Ready to pay:     2   $3,725.00
-On hold:          8   $20,140.00
-Money at risk caught: $6,005.00
+Invoices checked: 12   Billed: $29,003.50
+Ready to pay:     3   $6,485.00
+On hold:          9   $22,518.50
+Money at risk caught: $6,543.50
 
 Saved match_results.csv
 ```
