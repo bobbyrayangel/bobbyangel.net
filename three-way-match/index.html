@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<title>Three-Way Match Demo: AP invoice, PO and receipt matching | Bobby Angel</title>
+<meta name="description" content="Live three-way match demo for accounts payable. Checks every vendor invoice against its purchase order and receiving record with eight rules, holds mismatches, and logs each approval. Runs in your browser.">
+<link rel="canonical" href="https://bobbyangel.net/three-way-match/">
+<meta name="theme-color" content="#060c11">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Bobby Angel">
+<meta property="og:title" content="Three-Way Match Demo | Bobby Angel">
+<meta property="og:description" content="Purchase orders, receipts and vendor invoices checked with eight AP rules. Mismatches are held; approvals need a reason and are logged. Runs in your browser.">
+<meta property="og:url" content="https://bobbyangel.net/three-way-match/">
+<meta property="og:image" content="https://bobbyangel.net/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Bobby Angel: banking-tech veteran building AI tools for financial operations">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Three-Way Match Demo | Bobby Angel">
+<meta name="twitter:description" content="Purchase orders, receipts and vendor invoices checked with eight AP rules. Mismatches are held; approvals need a reason and are logged. Runs in your browser.">
+<meta name="twitter:image" content="https://bobbyangel.net/og.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Three-Way Match","url":"https://bobbyangel.net/three-way-match/","description":"Accounts payable three-way match: checks vendor invoices against purchase orders and receiving records with eight rules, holds mismatches and logs approvals. Runs in the browser; files are not uploaded.","applicationCategory":"BusinessApplication","operatingSystem":"Any","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"Bobby Angel","url":"https://bobbyangel.net/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://bobbyangel.net/"},{"@type":"ListItem","position":2,"name":"Products","item":"https://bobbyangel.net/products/"},{"@type":"ListItem","position":3,"name":"Three-Way Match","item":"https://bobbyangel.net/three-way-match/"}]}]}</script>
+<link rel="icon" href="/headshot.jpg">
+<link rel="apple-touch-icon" href="/headshot.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/three-way-match/css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<nav class="site-nav" aria-label="Main"><div class="navwrap">
+  <a class="brand" href="/">Bobby Angel</a>
+  <div class="links"><a href="/">Home</a><a href="/experience/">Experience</a><a href="/products/">Products</a><a href="/contact/">Contact</a></div>
+</div></nav>
+
+<header class="top" id="main">
+  <div class="wrap">
+    <p class="eyebrow">PRODUCTS / THREE-WAY MATCH</p>
+    <h1>Three-Way Match Control</h1>
+    <p class="lede">Before a vendor gets paid, three documents must agree: the purchase order, the receiving record and the invoice. This page checks every invoice with eight rules. Anything that does not match is held until a person approves it with a written reason.</p>
+    <p class="privacy"><span class="dot" aria-hidden="true"></span>Runs in your browser. Sample data is fictional. Files you load are read by this page only and are not uploaded.</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="toolbar card" aria-label="Data">
+    <div class="src">
+      <p class="label">DATA</p>
+      <p id="src-name" class="srcname">Loading sample data…</p>
+      <p id="src-counts" class="small muted"></p>
+    </div>
+    <div class="row">
+      <button class="btn primary" type="button" id="btn-load" aria-expanded="false" aria-controls="loader">Load your own CSVs</button>
+      <button class="btn" type="button" id="btn-sample">Reset to sample data</button>
+      <button class="btn" type="button" id="btn-results">Download results CSV</button>
+    </div>
+  </section>
+
+  <section class="card loader" id="loader" hidden aria-labelledby="loader-h">
+    <h2 id="loader-h">Load your own files</h2>
+    <p class="small muted">Three CSV files, same columns as the samples. Load all three, then press Run match. Max 2 MB each.</p>
+    <div class="files">
+      <div class="file"><label for="f-pos">Purchase orders</label><input type="file" id="f-pos" accept=".csv,text/csv"><a href="/three-way-match/pos.csv" download>Sample pos.csv</a></div>
+      <div class="file"><label for="f-receipts">Receiving log</label><input type="file" id="f-receipts" accept=".csv,text/csv"><a href="/three-way-match/receipts.csv" download>Sample receipts.csv</a></div>
+      <div class="file"><label for="f-invoices">Vendor invoices</label><input type="file" id="f-invoices" accept=".csv,text/csv"><a href="/three-way-match/invoices.csv" download>Sample invoices.csv</a></div>
+    </div>
+    <div class="row"><button class="btn primary" type="button" id="btn-run">Run match</button></div>
+    <ul class="errors" id="load-errors" aria-live="polite"></ul>
+  </section>
+
+  <section class="kpis" aria-label="Summary">
+    <div class="kpi"><p class="label">INVOICES CHECKED</p><p class="big" id="k-checked">0</p><p class="small muted" id="k-billed"></p></div>
+    <div class="kpi ok"><p class="label">READY TO PAY</p><p class="big" id="k-ready">0</p><p class="small muted" id="k-ready-v"></p></div>
+    <div class="kpi bad"><p class="label">ON HOLD</p><p class="big" id="k-held">0</p><p class="small muted" id="k-held-v"></p></div>
+    <div class="kpi acc"><p class="label">MONEY AT RISK CAUGHT</p><p class="big" id="k-risk">$0</p><p class="small muted">Overcharges, overbills, duplicates and unapproved buys</p></div>
+  </section>
+
+  <div class="layout">
+    <section class="card" aria-labelledby="inv-h">
+      <div class="head">
+        <div><h2 id="inv-h">Invoices</h2><p class="small muted">In file order. Select a row to see why it was held.</p></div>
+        <div class="chips" role="group" aria-label="Filter invoices">
+          <button type="button" class="chip" data-f="all" aria-pressed="true">All</button>
+          <button type="button" class="chip" data-f="HOLD" aria-pressed="false">On hold</button>
+          <button type="button" class="chip" data-f="READY TO PAY" aria-pressed="false">Ready</button>
+          <button type="button" class="chip" data-f="APPROVED" aria-pressed="false">Approved</button>
+        </div>
+      </div>
+      <div class="tablewrap">
+        <table class="data" id="inv-table">
+          <thead><tr><th scope="col">Invoice</th><th scope="col">Vendor</th><th scope="col">PO</th><th scope="col" class="r">Amount</th><th scope="col" class="r">At risk</th><th scope="col">Status</th></tr></thead>
+          <tbody id="inv-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <aside class="side">
+      <section class="card" aria-labelledby="coa-h">
+        <h2 id="coa-h">CoA coverage</h2>
+        <p class="small muted">POs that need a certificate of analysis, by what the receiving log shows</p>
+        <p class="ratio"><span id="coa-ok">0</span><span class="muted">/<span id="coa-all">0</span></span> <span class="small muted">cleared</span></p>
+        <div class="bar" aria-hidden="true"><span id="coa-bar"></span></div>
+        <ul class="gaps" id="coa-gaps"></ul>
+      </section>
+      <section class="card" aria-labelledby="mix-h">
+        <h2 id="mix-h">Exception mix</h2>
+        <p class="small muted" id="mix-sub"></p>
+        <ul class="mix" id="mix"></ul>
+      </section>
+    </aside>
+  </div>
+
+  <section class="card" aria-labelledby="rev-h">
+    <div class="head">
+      <div><h2 id="rev-h">Review holds</h2><p class="small muted">The software never releases a held invoice by itself. To approve one, type the reason. Each approval is logged with the time.</p></div>
+      <p class="pill hold" id="rev-count">0 open</p>
+    </div>
+    <div id="queue" class="queue"></div>
+  </section>
+
+  <section class="card" aria-labelledby="log-h">
+    <div class="head">
+      <div><h2 id="log-h">Approvals log</h2><p class="small muted">Audit trail for this visit. It is kept in this tab only and clears when you reload.</p></div>
+      <button class="btn" type="button" id="btn-log">Download approvals_log.csv</button>
+    </div>
+    <div class="tablewrap">
+      <table class="data">
+        <thead><tr><th scope="col">Time</th><th scope="col">Invoice</th><th scope="col">Vendor</th><th scope="col">Rules</th><th scope="col">Reason</th></tr></thead>
+        <tbody id="log-body"><tr><td colspan="5" class="muted">No approvals yet.</td></tr></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="flow" aria-labelledby="flow-h">
+    <p class="eyebrow">HOW A PAYMENT CLEARS</p>
+    <h2 id="flow-h">Three documents. One clean match.</h2>
+    <ol>
+      <li><span class="n">01</span><b id="fl-po">0</b><strong>Purchase order</strong><span>Agreed price and quantity</span></li>
+      <li><span class="n">02</span><b id="fl-rc">0</b><strong>Receiving record</strong><span>What actually arrived</span></li>
+      <li><span class="n">03</span><b id="fl-hold">0</b><strong>Held for review</strong><span>Any rule failed</span></li>
+      <li><span class="n">04</span><b id="fl-ready">0</b><strong>Ready to pay</strong><span>Only clean matches pass</span></li>
+    </ol>
+  </section>
+
+  <section class="card rules" aria-labelledby="rules-h">
+    <h2 id="rules-h">The eight rules</h2>
+    <dl>
+      <dt>NO PO</dt><dd>The invoice names a PO that is not on file. Nobody approved the purchase.</dd>
+      <dt>VENDOR</dt><dd>The PO was issued to a different vendor than the one billing.</dd>
+      <dt>PRICE</dt><dd>The unit price is more than 1% above or below the PO price.</dd>
+      <dt>QUANTITY</dt><dd>Billed more than was received. Counts every earlier invoice on the same PO, so an overbill split across invoices is caught.</dd>
+      <dt>NOT RECEIVED</dt><dd>Nothing has arrived against the PO yet.</dd>
+      <dt>DUPLICATE</dt><dd>The same vendor sent the same invoice number twice.</dd>
+      <dt>NO CoA</dt><dd>An ingredient arrived without a certificate of analysis on file. Supplement makers need one under cGMP rules.</dd>
+      <dt>MATH</dt><dd>The invoice total does not equal quantity times unit price.</dd>
+    </dl>
+    <p class="small muted">This page runs the same rules as <a href="https://github.com/bobbyrayangel/bobbyangel.net/blob/main/three-way-match/match.py" rel="noopener">match.py</a>, the Python version. A <a href="https://github.com/bobbyrayangel/bobbyangel.net/blob/main/three-way-match/tests/parity_test.py" rel="noopener">parity test</a> checks both give the same result, reason and dollar amount on the sample files and on 300 random data sets.</p>
+  </section>
+
+  <p class="foot">All vendors, items, lots and amounts are fictional.</p>
+</main>
+
+<footer class="site-foot"><div class="navwrap">© 2026 Bobby Angel · bobbyangel.net</div></footer>
+
+<script src="/three-way-match/js/engine.js"></script>
+<script src="/three-way-match/js/app.js"></script>
+</body>
+</html>
