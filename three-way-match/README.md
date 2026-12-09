@@ -12,6 +12,18 @@ Each invoice is checked against eight rules: NO PO, VENDOR, PRICE (more than 1% 
 
 Python standard library only. Nothing to install.
 
+## Live demo
+
+[bobbyangel.net/three-way-match/](https://bobbyangel.net/three-way-match/) runs the same eight rules in the browser (`js/engine.js`, a line-for-line port of `match.py`). Visitors can load their own three CSV files; nothing is uploaded. Approving a hold needs a typed reason, and the approvals log downloads as `approvals_log.csv`.
+
+To check the two engines still agree (Python 3 and Node needed):
+
+```
+python tests/parity_test.py
+```
+
+It compares status, rule codes, reasons and dollar amounts on the sample files and on 300 random data sets.
+
 ## Run it
 
 ```
