@@ -1,7 +1,9 @@
-/* Production Control Dashboard: demo build.
-   Everything runs in the browser. Data is fictional and kept in localStorage.
-   In a live deployment the store below would be Supabase (Postgres) and the
-   role checks in can() would also be enforced by row-level security policies. */
+/* Production Control Dashboard: public demo of a real, private client app.
+   The production app stores parts, jobs and assemblies in Supabase (Postgres),
+   signs people in with Supabase Auth, and enforces the role checks in can()
+   with row-level security policies. This demo runs only in the browser: data
+   is fictional and kept in localStorage, and a role picker replaces sign-in.
+   Details: /production-control/technical/ */
 (function () {
   'use strict';
 
