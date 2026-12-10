@@ -3,7 +3,7 @@ var TA = window.TA || (window.TA = {});
 
 TA.charts = (function () {
   'use strict';
-  var FONT = '11px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace';
+  var FONT = '11px "JetBrains Mono",ui-monospace, SFMono-Regular, Menlo, Consolas, monospace';
   var registry = [];
 
   function theme() {

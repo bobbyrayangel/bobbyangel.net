@@ -4,7 +4,7 @@
   --bg: #060c11; --ink: #e6eef2; --ink2: #b4c4ce; --mute: #8da3b0; --teal: #4de1d2; --blue: #5aa9ff;
   --rule: #1d2e3c; --soft: #0c1822; --surface: #0d1b26; --card: rgba(12, 24, 34, .82);
   --good: #4cc08f; --bad: #f2836f; --warn: #e8b85a; --onteal: #04141a;
-  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --mono: "JetBrains Mono",ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
 * { box-sizing: border-box; min-width: 0; }
 html, body { margin: 0; }
@@ -185,3 +185,8 @@ tr.why li, .item li { display: flex; gap: 10px; align-items: baseline; font-size
   tr.why li, .item li { flex-direction: column; gap: 4px; }
 }
 @media (prefers-reduced-motion: reduce) { .bar > span { transition: none; } }
+
+/* align with the main site: content edge matches the nav on every page */
+.navwrap, .wrap { max-width: calc(1160px + 2 * max(5vw, 16px)); width: 100%; }
+body { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; }
+body > main { flex: 1 0 auto; }
