@@ -2,7 +2,7 @@
   color-scheme: dark;
   /* site palette (matches /site.css) */
   --bg: #060c11; --ink: #e6eef2; --mute: #8da3b0; --teal: #4de1d2; --blue: #5aa9ff; --rule: #1d2e3c; --soft: #0c1822;
-  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --mono: "JetBrains Mono",ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   /* tokens the analyzer uses (charts read these too) */
   --page: #060c11;
   --surface: #0d1b26;
@@ -170,3 +170,8 @@ table.data td.num { font-family: var(--mono); font-size: 12.5px; }
 .chart-tip { background: #0a1620; box-shadow: 0 6px 24px rgba(0,0,0,.5); font-family: var(--mono); }
 .top + main, main.wrap { padding-bottom: 8px; }
 @media (prefers-reduced-motion: reduce) { .drop { transition: none; } }
+
+/* align with the main site: content edge matches the nav on every page */
+.navwrap, .wrap { max-width: calc(1160px + 2 * max(5vw, 16px)); width: 100%; }
+body { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; }
+body > main { flex: 1 0 auto; }

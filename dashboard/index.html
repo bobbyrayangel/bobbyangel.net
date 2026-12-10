@@ -16,9 +16,9 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://bobbyangel.net/og.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Probabilistic Price Outcomes","url":"https://bobbyangel.net/dashboard/","applicationCategory":"FinanceApplication","operatingSystem":"Any","author":{"@type":"Person","name":"Bobby Angel","url":"https://bobbyangel.net/"}}</script>
-<link rel="icon" href="/headshot.jpg">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;
 --bg:#060c11;--ink:#e6eef2;--mute:#8da3b0;--teal:#4de1d2;--rule:#1d2e3c;--soft:#0c1822;
@@ -86,19 +86,32 @@ body{background-color:#060c11;background-image:linear-gradient(rgba(77,225,210,.
 .brand{font:600 18px/1 Inter,system-ui,sans-serif;letter-spacing:-.01em;display:inline-flex;align-items:center;gap:10px}
 .brand::before{content:"";width:10px;height:10px;border-radius:2px;background:var(--teal);box-shadow:0 0 12px var(--teal)}
 .on-title{font-weight:600;letter-spacing:-.025em}
-.on-tile b{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-weight:500;letter-spacing:-.04em}
+.on-tile b{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-weight:500;letter-spacing:-.04em}
 .on-card,.on-tile{background:linear-gradient(180deg,rgba(18,34,46,.9),rgba(10,20,29,.9))}
-footer{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px}
+footer{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px}
+
+/* site-wide nav, alignment and table scroll cue */
+.site-nav{padding-inline:max(5vw,16px)}.site-nav .wrap{padding:12px 0}
+main.wrap{max-width:calc(1160px + 2 * max(5vw,16px))}
+.links{display:flex;flex-wrap:wrap;gap:4px}
+.links a{color:var(--ink);text-decoration:none;padding:10px 12px;border-radius:6px;font-weight:500;font-size:14px;min-height:44px;display:inline-flex;align-items:center;transition:color .2s,background .2s}
+.links a:hover{color:var(--teal)}.links a:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.skip{position:absolute;left:-9999px;top:8px;background:var(--teal);color:#04141a;padding:10px 14px;border-radius:6px;font-weight:600;z-index:10}.skip:focus{left:8px}
+.on-tablebox.more-r{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 64px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 64px),transparent)}
+.on-tablebox.more-l.more-r{-webkit-mask-image:linear-gradient(90deg,transparent,#000 40px,#000 calc(100% - 64px),transparent);mask-image:linear-gradient(90deg,transparent,#000 40px,#000 calc(100% - 64px),transparent)}
+.on-tablebox.more-l:not(.more-r){-webkit-mask-image:linear-gradient(90deg,transparent,#000 40px);mask-image:linear-gradient(90deg,transparent,#000 40px)}
+.scrollhint{font:12px/1.4 "JetBrains Mono",ui-monospace,monospace;color:var(--mute);margin:0 0 4px;letter-spacing:.04em}
 </style>
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
-<nav class="site-nav"><div class="wrap">
+<a class="skip" href="#main">Skip to content</a>
+<nav class="site-nav" aria-label="Main"><div class="wrap">
   <a class="brand" href="/">Bobby Angel</a>
-  <a class="back" href="/products/">← Back to products</a>
+  <div class="links"><a href="/">Home</a><a href="/experience/">Experience</a><a href="/products/">Products</a><a href="/contact/">Contact</a></div>
 </div></nav>
 
-<main class="wrap">
+<main class="wrap" id="main">
 <noscript><p class="notice">You're seeing the default view: all years, top-third opens. Turn on JavaScript to switch the open position and the year.</p></noscript>
 <p class="notice" id="dash-error" hidden></p>
 
@@ -290,5 +303,6 @@ footer{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-siz
 <script src="d3.v7.min.js"></script>
 <script src="dash.js"></script>
 <script src="page.js"></script>
+<script src="/site.js" defer></script>
 </body>
 </html>

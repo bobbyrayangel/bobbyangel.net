@@ -1,6 +1,6 @@
 /* Production control demo. Builds on /site.css tokens. */
 .pc{--ok:#4cc08f;--warn:#f2c14e;--bad:#f2836f;--hold:#c58cff;--panel:#0c1822;--panel2:#10202d;
-  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;padding:0 max(3vw,12px) 48px}
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;padding:0 max(5vw,16px) 48px}
 .pc button,.pc select,.pc input,.pc textarea,.drawer button,.drawer select,.drawer input,.drawer textarea{font:inherit;color:inherit}
 .pc .mono,.drawer .mono{font-family:var(--mono)}
 .muted{color:var(--mute)}
@@ -14,7 +14,7 @@
 .pc select,.pc input[type=text],.pc input[type=search],.pc input[type=number],.drawer select,.drawer textarea,.drawer input{background:var(--panel);border:1px solid var(--rule);border-radius:6px;padding:8px 10px;min-height:38px}
 
 /* login */
-.login{max-width:980px;margin:clamp(24px,5vw,56px) auto 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,4vw,48px);align-items:start}
+.login{max-width:1160px;margin:clamp(24px,5vw,56px) auto 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,4vw,48px);align-items:start}
 .login h1{font-size:clamp(30px,4vw,42px);margin-bottom:12px}
 .login .lead{margin-bottom:18px}
 .login ol{padding-left:20px;margin:0;color:var(--mute);font-size:15px}.login li{margin-bottom:6px}
@@ -100,7 +100,7 @@
 .drawer{position:fixed;inset:0;z-index:20;display:flex;justify-content:flex-end;background:rgba(0,0,0,.55)}
 .drawer[hidden]{display:none}
 .sheet{width:min(520px,100%);height:100%;overflow:auto;background:var(--bg);border-left:1px solid var(--rule);padding:20px 22px 40px;display:grid;gap:16px;align-content:start;color:var(--ink);font-size:15px}
-.sheet h2{font-size:24px;font-weight:600;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.sheet h2{font-size:24px;font-weight:600;font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
 .sheet .x{justify-self:end}
 .sheet dl{font-size:14px}
 .route{list-style:none;margin:0;padding:0;display:grid;gap:0}
@@ -113,7 +113,7 @@
 .why{font-size:13px;color:var(--mute);margin:0}
 .notes{display:grid;gap:8px}
 .notes div{border-left:2px solid var(--rule);padding-left:10px;font-size:14px}
-.notes small{display:block;color:var(--mute);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px}
+.notes small{display:block;color:var(--mute);font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px}
 .drawer textarea{width:100%;min-height:70px;resize:vertical}
 .form{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .form label{display:grid;gap:4px;font-size:13px;color:var(--mute)}
