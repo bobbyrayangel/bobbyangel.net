@@ -41,6 +41,14 @@
   }
 
   // ---- CSV ------------------------------------------------------------------
+  // Header names from real exports vary: " PO Number ", "Qty-Received".
+  // Make them lowercase snake_case so they match COLUMNS.
+  function normalizeHeader(h) {
+    return h.trim().toLowerCase()
+      .replace(/[^a-z0-9]+/g, "_")
+      .replace(/^_+|_+$/g, "");
+  }
+
   // Small RFC 4180 reader: quoted fields, doubled quotes, CRLF or LF.
   function parseCSV(text) {
     var rows = [], row = [], field = "", i = 0, q = false;
@@ -61,7 +69,7 @@
     if (field !== "" || row.length) { row.push(field); rows.push(row); }
     rows = rows.filter(function (r) { return r.some(function (v) { return v.trim() !== ""; }); });
     if (!rows.length) return [];
-    var head = rows[0].map(function (h) { return h.trim(); });
+    var head = rows[0].map(normalizeHeader);
     return rows.slice(1).map(function (r) {
       var o = {};
       head.forEach(function (h, k) { o[h] = (r[k] == null ? "" : r[k]).trim(); });
@@ -75,7 +83,10 @@
     var errors = [];
     if (!rows.length) return ["The file has no data rows."];
     var missing = COLUMNS[kind].filter(function (c) { return !(c in rows[0]); });
-    if (missing.length) return ["Missing column(s): " + missing.join(", ") + "."];
+    if (missing.length) {
+      return ["Missing column(s): " + missing.join(", ") +
+              ". Found: " + Object.keys(rows[0]).join(", ") + "."];
+    }
     var nums = { pos: ["qty_ordered", "unit_price"], receipts: ["qty_received"],
                  invoices: ["qty_billed", "unit_price", "invoice_total"] }[kind];
     rows.forEach(function (r, i) {
