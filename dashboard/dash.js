@@ -67,12 +67,27 @@
 
   params = readHash();
 
+  // Same result as d3.csvParse (array of row objects plus .columns), but without
+  // d3's new Function() converter, so the page works under a CSP with no 'unsafe-eval'.
+  function parseCsv(text) {
+    const all = d3.csvParseRows(text);
+    const columns = all.shift() || [];
+    const out = all.map((r) => {
+      const o = {};
+      columns.forEach((c, i) => { o[c] = r[i] === undefined ? '' : r[i]; });
+      return o;
+    });
+    out.columns = columns;
+    return out;
+  }
+
+
   function start() {
     Promise.all(Object.entries(files).map(([id, url]) =>
       fetch(url).then((r) => {
         if (!r.ok) throw new Error(url + ' ' + r.status);
         return r.text();
-      }).then((t) => { rows[id] = d3.csvParse(t); })
+      }).then((t) => { rows[id] = parseCsv(t); })
     )).then(() => {
       status = 'ok';
       document.documentElement.classList.add('dash-ready');

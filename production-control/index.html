@@ -4,21 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Production Control Dashboard (demo) | Bobby Angel</title>
-<meta name="description" content="A demo production control dashboard: track every part number through each shop station, see assembly readiness, and give admins, superusers and leads different rights. Fictional data.">
-<link rel="canonical" href="https://bobbyangel.net/production-control/">
+<meta name="description" content="Demo production control dashboard: track each part through every shop station, see assembly readiness, and give each role its own rights. Fictional data.">
+<link rel="canonical" href="https://www.bobbyangel.net/production-control/">
 <meta name="theme-color" content="#060c11">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Bobby Angel">
 <meta property="og:title" content="Production Control Dashboard (demo) | Bobby Angel">
 <meta property="og:description" content="Track part numbers through each shop station, see assembly readiness, and give each role its own rights. Fictional data.">
-<meta property="og:url" content="https://bobbyangel.net/production-control/">
-<meta property="og:image" content="https://bobbyangel.net/og.png">
+<meta property="og:url" content="https://www.bobbyangel.net/production-control/">
+<meta property="og:image" content="https://www.bobbyangel.net/og.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://bobbyangel.net/og.png">
+<meta name="twitter:image" content="https://www.bobbyangel.net/og.png">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preload" href="/fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/fonts/fonts.css">
 <link rel="stylesheet" href="/site.css">
 <link rel="stylesheet" href="app.css">
 </head>
@@ -31,7 +30,11 @@
 <p class="preview">Demo with fictional parts, jobs and people. Changes are saved only in this browser.</p>
 <main id="main" class="pc">
   <noscript><p class="band">This demo needs JavaScript.</p></noscript>
-  <div id="app"></div>
+  <div id="app"><div class="band"><div class="wrap">
+    <h1>Production Control Dashboard (demo)</h1>
+    <p>A shop-floor tracker for a fabrication shop. It shows where every part number is, from saw to shipping, and which assemblies are ready to build. Late, at-risk and on-hold flags update as due dates come near. Admins, superusers and leads each get their own read and write rights.</p>
+    <p>This demo uses fictional parts, jobs and people. The client version runs on Supabase sign-in and Postgres with row-level security. Read the <a href="/production-control/technical/">technical deployment write-up</a>.</p>
+  </div></div></div>
 </main>
 <div id="drawer" class="drawer" hidden></div>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
