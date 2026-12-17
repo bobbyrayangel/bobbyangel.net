@@ -25,30 +25,6 @@
     });
   }
 
-  /* 2. Count up the numbers in the home figures when they scroll into view. */
-  function countUp() {
-    if (reduce || !('IntersectionObserver' in window)) return;
-    var figs = document.querySelectorAll('.fig b');
-    if (!figs.length) return;
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        if (!e.isIntersecting) return;
-        io.unobserve(e.target);
-        var el = e.target, text = el.textContent, parts = text.split(/(\d+)/);
-        if (parts.length < 2) return;
-        var t0 = null, dur = 1100;
-        function frame(t) {
-          if (t0 === null) t0 = t;
-          var k = Math.min((t - t0) / dur, 1), ease = 1 - Math.pow(1 - k, 3);
-          el.textContent = parts.map(function (p) { return /^\d+$/.test(p) ? String(Math.round(+p * ease)) : p; }).join('');
-          if (k < 1) requestAnimationFrame(frame); else el.textContent = text;
-        }
-        requestAnimationFrame(frame);
-      });
-    }, { threshold: 0.6 });
-    figs.forEach(function (f) { io.observe(f); });
-  }
-
   /* 3. Carousel: native scroll-snap track, with buttons, filters and an auto-advance that can be paused. */
   function carousel(root) {
     var track = root.querySelector('.track');
@@ -136,7 +112,7 @@
 
   function init() {
     document.querySelectorAll('[data-carousel]').forEach(carousel);
-    reveal(); countUp(); scrollCues();
+    reveal(); scrollCues();
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
