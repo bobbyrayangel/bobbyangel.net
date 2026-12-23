@@ -266,3 +266,15 @@ footer.foot .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:
  .view>.band:first-child::after{display:none}
  .slide:hover,.card:hover{transform:none}
 }
+
+/* On-demand experience summary (experience page) */
+.sumbox{border:1px solid var(--rule);border-radius:6px;background:var(--soft);margin:0 0 32px;max-width:78ch}
+.sumbox>summary{cursor:pointer;list-style:none;min-height:44px;display:flex;align-items:center;gap:10px;padding:0 18px;font-weight:600;color:var(--teal)}
+.sumbox>summary::-webkit-details-marker{display:none}
+.sumbox>summary::before{content:"+";font:600 18px "JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;width:14px}
+.sumbox[open]>summary::before{content:"\2212"}
+.sumbox>summary:focus-visible{outline:2px solid var(--teal);outline-offset:2px;border-radius:6px}
+.sumbody{padding:4px 22px 20px;border-top:1px solid var(--rule)}
+.sumbody h2{font-size:22px;margin:16px 0 12px}
+.sumbody ul{margin:0;padding-left:20px}.sumbody li{margin:0 0 10px}
+.sumbody .note{margin-top:8px}

@@ -110,8 +110,17 @@
     });
   }
 
+  /* 5. Open the experience summary when the page is reached with #summary (e.g. the home page's Quick summary button). */
+  function openSummary() {
+    var box = document.getElementById('summary');
+    if (!box || box.tagName !== 'DETAILS') return;
+    function chk() { if (location.hash === '#summary') { box.open = true; box.scrollIntoView({ block: 'start' }); } }
+    chk(); window.addEventListener('hashchange', chk);
+  }
+
   function init() {
     document.querySelectorAll('[data-carousel]').forEach(carousel);
+    openSummary();
     reveal(); scrollCues();
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
